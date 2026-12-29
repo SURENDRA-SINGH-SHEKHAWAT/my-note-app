@@ -6,7 +6,7 @@ const App = () => {
 // for note fetch
   const [note, setNotes] = useState([]);
   function fetchNotes() {
-    axios.get("http://localhost:3000/api/note")
+    axios.get("/api/note")
     .then((res) => {
       setNotes(res.data.note);
     });
@@ -24,7 +24,7 @@ const App = () => {
 
     console.log(title.value, desc.value);
 
-    axios.post("http://localhost:3000/api/note", {
+    axios.post("/api/note", {
         title: title.value,
         desc: desc.value,
       })
@@ -37,7 +37,7 @@ const App = () => {
 
 
   function handleDeleteNote(noteId){
-    axios.delete("http://localhost:3000/api/note/"+noteId)
+    axios.delete("/api/note/"+noteId)
     .then((res)=>{
       console.log(res.data)
       fetchNotes()
@@ -53,7 +53,7 @@ const App = () => {
     const desc= window.prompt("Enter your Desc",oldDesc)
     if(desc==null) return
 
-    axios.patch("http://localhost:3000/api/note/"+noteId,{title,desc})
+    axios.patch("/api/note/"+noteId,{title,desc})
     .then((res)=>{
        console.log(res.data)
        fetchNotes()
